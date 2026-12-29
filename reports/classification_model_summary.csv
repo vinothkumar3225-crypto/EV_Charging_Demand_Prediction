@@ -1,0 +1,9 @@
+Metric,Value
+Selected Model,LightGBM Classifier
+Accuracy,0.8964025813538377
+Precision,0.8986133073980542
+Recall,0.8964025813538377
+F1 Score,0.8962557496947544
+Training Samples,58260
+Testing Samples,14566
+Demand Classes,"High Demand, Normal Demand"
