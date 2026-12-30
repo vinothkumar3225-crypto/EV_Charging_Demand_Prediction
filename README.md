@@ -131,6 +131,9 @@ Classification Results:
 | Precision | 89.86% |
 | Recall | 89.64% |
 | F1-Score | 89.63% |
+| ROC-AUC | 95.77% |
+
+These classification values are taken from the primary LightGBM evaluation output in the classification notebook.
 
 ## Hyperparameter Tuning
 
@@ -163,9 +166,20 @@ Three forecasting methods were evaluated:
 2. Moving Average Forecasting
 3. Exponential Smoothing
 
+Forecasting Results:
+
+| Forecasting Method | MAE | RMSE |
+|---|---:|---:|
+| Naive Forecasting | 514.19 | 834.52 |
+| Moving Average | 581.47 | 892.02 |
+| Exponential Smoothing | 568.89 | 881.84 |
+
 **Best Forecasting Method: Naive Forecasting**
 
-Best RMSE: 834.52
+- **Best RMSE:** 834.52
+- **Optimized Exponential Smoothing Alpha:** 0.25
+- **Training Samples:** 336
+- **Testing Samples:** 30
 
 ## Model Explainability
 
@@ -193,6 +207,36 @@ The dashboard includes:
 - Classification Predictions.
 - Time Series Forecasting.
 - Model Explainability.
+
+## Dashboard Preview
+
+The Streamlit application provides an interactive interface for exploring the prepared EV charging dataset, generating predictions, reviewing forecasting outputs, and interpreting model behavior. A sidebar applies location, charger-type, and date filters across the dashboard.
+
+### Dashboard Features
+
+- **Overview Statistics**
+  - Presents the total number of sessions, average charging demand, average charging duration, and active locations for the filtered dataset.
+
+- **Demand Analysis**
+  - Compares demand across locations and time-of-day categories, and summarizes weekday versus weekend demand using interactive charts and tables.
+
+- **Machine Learning Predictions**
+  - Provides forms for regression-based charging-demand prediction and classification of sessions as High Demand or Normal Demand using the saved LightGBM models.
+
+- **Time Series Forecasting**
+  - Displays daily charging-demand totals, an actual-versus-naive-forecast comparison, future demand forecasts, forecast performance metrics, and downloadable forecast data.
+
+- **Model Explainability**
+  - Includes regression and classification Feature Importance views, along with SHAP and LIME explanations for local and global interpretation of model predictions.
+
+- **Data Explorer**
+  - Displays the filtered dataset and its shape, and allows users to download the filtered records as a CSV file.
+
+## Project Presentation
+
+The final presentation summarizes the EV Charging Demand Prediction project, including the project methodology, model results, time series analysis, and Streamlit dashboard.
+
+[Download Final Project Presentation](presentation/EV_Charging_Demand_Prediction_final.pptx)
 
 ## Technologies Used
 
@@ -224,13 +268,96 @@ Important model files include:
 
 ## Project Structure
 
-The project is organized into the following major directories:
+```text
+EV_Charging_Demand_Prediction/
+├── dashboard/
+│   └── app.py
+├── data/
+│   ├── raw/
+│   │   └── ChargingRecords.csv
+│   └── processed/
+│       ├── ev_charger_cleaned.csv
+│       └── ev_charger_feature_engineered.csv
+├── docs/
+│   └── EV_Charging_Demand_Final_Report.docx
+├── models/
+│   ├── best_classification_model.pkl
+│   ├── best_lightgbm_model.pkl
+│   └── classification_preprocessor.pkl
+├── notebooks/
+│   ├── 01_Data_Understanding.ipynb
+│   ├── 02_Data_Cleaning.ipynb
+│   ├── 03_EDA.ipynb
+│   ├── 04_Feature_Engineering.ipynb
+│   ├── 05_Regression.ipynb
+│   ├── 06_Classification.ipynb
+│   ├── 07_Time_Series.ipynb
+│   ├── MAE_comparison.png
+│   ├── MSE_comparison.png
+│   ├── R2_Score_comparison.png
+│   ├── RMSE_comparison.png
+│   └── regression_model_comparison.csv
+├── presentation/
+│   └── EV_Charging_Demand_Prediction_final.pptx
+├── reports/
+│   ├── classification_model_summary.csv
+│   └── final_classification_comparison.csv
+├── src/
+├── README.md
+└── requirements.txt
+```
 
-- data/ – Dataset and processed data.
-- notebooks/ – Data analysis, feature engineering, model development, and evaluation notebooks.
-- models/ – Saved machine learning models.
-- docs/ – Final project report.
-- Streamlit application files – Interactive dashboard implementation.
+## Installation and Usage
+
+### Prerequisites
+
+- Git
+- Python 3.12 (the project environment uses Python 3.12.10)
+- Windows PowerShell
+
+### Clone the Repository
+
+```powershell
+git clone https://github.com/vinothkumar3225-crypto/EV_Charging_Demand_Prediction.git
+cd EV_Charging_Demand_Prediction
+```
+
+### Create and Activate a Virtual Environment
+
+Create a virtual environment in the project directory:
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+Activate it in Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Install Dependencies
+
+Install the project dependencies listed in `requirements.txt`:
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### Launch the Streamlit Dashboard
+
+From the project root, start the dashboard with its actual entry point:
+
+```powershell
+streamlit run dashboard/app.py
+```
+
+Open the local URL shown in the terminal, typically:
+
+```text
+http://localhost:8501
+```
 
 ## Conclusion
 
